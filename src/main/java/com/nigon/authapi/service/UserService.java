@@ -1,6 +1,7 @@
 package com.nigon.authapi.service;
 
 import com.nigon.authapi.dto.LoginDto;
+import com.nigon.authapi.dto.LoginResponseDto;
 import com.nigon.authapi.dto.RegisterDto;
 import com.nigon.authapi.model.User;
 import com.nigon.authapi.repository.UserRepository;
@@ -8,14 +9,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public User register(RegisterDto registerDto) {
 
@@ -33,15 +33,18 @@ public class UserService {
         return userRepository.save(user);
     }
 
-    public User login(LoginDto loginDto) {
+    public LoginResponseDto login(LoginDto loginDto) {
 
-        User user = userRepository.findByEmail(loginDto.getEmail()).orElseThrow(() -> new RuntimeException("r"));
+        User user = userRepository.findByEmail(loginDto.getEmail())
+                .orElseThrow(() -> new RuntimeException("Email ou senha incorretos"));
 
         if (!passwordEncoder.matches(loginDto.getPassword(), user.getPassword())) {
             throw new RuntimeException("Email ou senha incorretos");
         }
 
-        return user;
+        String token = jwtService.generateToken(user);
+
+        return new LoginResponseDto(token, user);
 
     }
 
