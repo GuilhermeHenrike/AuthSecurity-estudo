@@ -8,6 +8,8 @@ import com.nigon.authapi.model.User;
 import com.nigon.authapi.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -35,6 +37,16 @@ public class AuthController {
     @GetMapping("/teste")
     public String teste() {
         return "JWT funcionando!";
+    }
+
+    @GetMapping("/me")
+    public UserResponseDto me(@AuthenticationPrincipal Jwt jwt) {
+
+        Long idUser = Long.parseLong(jwt.getSubject());
+
+        User user = userService.findById(idUser);
+
+        return new UserResponseDto(user);
     }
 
 }
