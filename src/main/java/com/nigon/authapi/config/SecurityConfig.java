@@ -36,7 +36,10 @@ public class SecurityConfig {
             auth.requestMatchers("/auth/login", "/auth/register").permitAll().anyRequest().authenticated();
         });
 
+        // configura o Spring Security para funcionar como um Resource Server,
+        // capaz de proteger recursos usando tokens de acesso.
         httpSecurity.oauth2ResourceServer(auth -> {
+            // configura a autenticação utilizando JWT utilizando as configurações padrões do Spring.
             auth.jwt(Customizer.withDefaults());
         });
 

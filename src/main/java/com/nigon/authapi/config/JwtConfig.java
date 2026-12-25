@@ -13,11 +13,14 @@ public class JwtConfig {
 
     private final JwtService jwtService;
 
+    // O JwtConfig configura o mecanismo que verifica
+    // a autenticidade das assinaturas dos JWTs.
     @Bean
     public NimbusJwtDecoder jwtDecoder() {
+        // passa pro decoder a secretKey que é retornada pelo método getSigningKey do JwtService
         return NimbusJwtDecoder.withSecretKey(jwtService.getSigningKey())
-                .macAlgorithm(MacAlgorithm.HS256)
-                .build();
+                .macAlgorithm(MacAlgorithm.HS256) // define o algoritmo que vai ser utilizado
+                .build(); // Finaliza a configuração e constrói o objeto NimbusJwtDecoder
     }
 
 }
