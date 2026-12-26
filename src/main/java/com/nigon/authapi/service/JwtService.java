@@ -12,6 +12,7 @@ import javax.crypto.spec.SecretKeySpec;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.UUID;
 
 @Service
 public class JwtService {
@@ -43,6 +44,7 @@ public class JwtService {
                 .subject(String.valueOf(user.getId())) // adiciona o id do usuario como subject
                 .issuedAt(issuedAt) // tempo de criação do token
                 .expiresAt(expiresAt) // Define o momento em que o token expirará
+                .id(UUID.randomUUID().toString()) // jti: gera um identificador único para cada token emitido.
                 .build();
 
         // Cria o encoder responsável por gerar e assinar o JWT.
